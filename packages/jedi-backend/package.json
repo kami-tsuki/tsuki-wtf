@@ -1,0 +1,30 @@
+
+{
+	"name": "jedi-backend",
+	"version": "0.1.0",
+	"private": true,
+	"type": "commonjs",
+	"scripts": {
+		"dev": "ts-node-dev --respawn --transpile-only src/index.ts",
+		"build": "tsc -p ./",
+		"start": "node dist/index.js",
+		"clinic:doctor": "clinic doctor -- node --trace-warnings -r ts-node/register src/index.ts",
+		"clinic:flame": "clinic flame -- node -r ts-node/register src/index.ts",
+		"clinic:heap": "clinic heap -- node -r ts-node/register src/index.ts",
+		"test": "vitest"
+	},
+	"dependencies": {
+		"fastify": "^4.24.0",
+		"mysql2": "^3.6.0",
+		"redis": "^4.6.7",
+		"@fastify/cors": "^9.0.0"
+	},
+	"devDependencies": {
+		"ts-node": "^10.9.1",
+		"ts-node-dev": "^2.0.0",
+		"typescript": "^5.5.0",
+		"clinic": "^7.0.0",
+		"vitest": "^1.2.0",
+		"@types/node": "^20.0.0"
+	}
+}

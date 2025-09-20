@@ -1,0 +1,41 @@
+# Prevent secrets and heavy artifacts from entering Docker build contexts
+
+# VCS
+.git
+.gitignore
+
+# Env files (keep examples only)
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules
+packages/*/node_modules
+.pnpm-store
+
+# Builds & caches
+/dist
+/build
+/lib
+/out
+.cache
+.parcel-cache
+.vite
+.turbo
+
+# Tests / coverage
+coverage
+.nyc_output
+.vitest
+playwright-report
+
+# Editors / OS
+.vscode
+.idea
+.DS_Store
+Thumbs.db
+
+# Misc
+logs
+*.log

@@ -1,0 +1,19 @@
+{
+  "name": "jedi-multi",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "bootstrap": "pnpm install || npx pnpm@latest install",
+    "build": "pnpm -w -r run build || npx pnpm@latest -w -r run build",
+    "dev": "concurrently \"pnpm --filter jedi-main dev || npx pnpm@latest --filter jedi-main dev\" \"pnpm --filter jedi-backend dev || npx pnpm@latest --filter jedi-backend dev\" \"pnpm --filter jedi-dashboard dev || npx pnpm@latest --filter jedi-dashboard dev\"",
+    "lint": "pnpm -w -r run lint",
+    "test": "pnpm -w -r run test"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.0",
+    "pnpm": "^10.16.1"
+  }
+}
